@@ -4,16 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Noor: prayer times, alerts, Qibla and dua</title>
-<meta name="description" content="Noor gives you accurate prayer times, on-time prayer alerts, Qibla, a Hijri calendar and 138 dua in Arabic and English. It works offline. No ads, no account, no tracking.">
+<meta name="description" content="Noor gives you accurate prayer times, on-time prayer alerts, Qibla, a Hijri calendar and 137 dua in Arabic and English. It works offline. No ads, no account, no tracking.">
 <meta name="theme-color" content="#1E2A55">
 <meta property="og:title" content="Noor: prayer times, alerts, Qibla and dua">
 <meta property="og:description" content="Accurate prayer times and on-time alerts. Works offline. No ads, no account, no tracking.">
-<meta property="og:image" content="img/prayers.png">
+<meta property="og:image" content="img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Noor | نور. Prayer times you can trust, shown on the Prayers, Dua and Qibla screens.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon-mark.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 @font-face{font-family:"Plus Jakarta Sans";font-weight:600;font-display:swap;src:url(fonts/PlusJakartaSans-600.ttf) format("truetype")}
 @font-face{font-family:"Plus Jakarta Sans";font-weight:700;font-display:swap;src:url(fonts/PlusJakartaSans-700.ttf) format("truetype")}
 @font-face{font-family:"Plus Jakarta Sans";font-weight:800;font-display:swap;src:url(fonts/PlusJakartaSans-800.ttf) format("truetype")}
+@font-face{font-family:"Outfit";font-weight:600;font-display:swap;src:url(fonts/Outfit-600.ttf) format("truetype")}
+@font-face{font-family:"Noto Kufi Arabic";font-weight:400;font-display:swap;src:url(fonts/NotoKufiArabic-400.ttf) format("truetype")}
 :root{--bg:#F4F5F7;--surface:#FFFFFF;--ink:#14161A;--muted:#5B6270;--fill:#EEF1F6;--border:#D5D9E0;--accent:#3949AB;--tint:#E8EBF8;--night:#1E2A55;--gold:#E9C46A;--radius:28px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -33,8 +41,14 @@ p{margin:0}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,42,85,.6) 0%,rgba(30,42,85,0) 24%,rgba(30,42,85,0) 72%,var(--night) 100%)}
 .hero .wrap{position:relative;z-index:1}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none}
-.brand img{width:34px;height:34px;background:#F4EFE3;border-radius:10px;padding:3px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand .en,.fbrand .en{font-family:"Outfit",sans-serif;font-weight:600;font-size:28px;line-height:1.2;letter-spacing:-.01em}
+.brand .sep,.fbrand .sep{width:2px;height:22px;border-radius:1px;background:rgba(255,255,255,.4)}
+.brand .ar,.fbrand .ar{font-family:"Noto Kufi Arabic",sans-serif;font-weight:400;font-size:24px;line-height:1.2;color:var(--gold)}
+.fbrand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--night)}
+.fbrand .en{font-size:22px}
+.fbrand .sep{background:var(--border);height:18px}
+.fbrand .ar{font-size:19px;color:var(--accent)}
 .nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:700}
 .nav a{text-decoration:none;color:rgba(255,255,255,.82)}
 .nav a:hover{color:#fff}
@@ -52,9 +66,73 @@ p{margin:0}
 .hero-phone{justify-self:center;margin-bottom:-110px}
 .hero-phone .phone{width:min(380px,100%)}
 
+/* live demo */
+.try{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:stretch}
+.try-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px}
+.try-next{background:var(--night);color:#fff;border-color:var(--night);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.try-next .overline{color:var(--gold)}
+.try-next .name{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.05;margin-top:10px}
+.try-next .at{font-size:20px;color:rgba(255,255,255,.82);margin-top:6px}
+.try-next .count{font-size:clamp(30px,4.6vw,46px);font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;margin-top:14px}
+.try-ctrl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.try-ctrl label{display:block;font-size:13px;font-weight:700;color:rgba(255,255,255,.75);margin-bottom:6px}
+.try-ctrl .full{grid-column:1/-1}
+.try select{width:100%;min-height:48px;border-radius:14px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:15px;padding:0 12px}
+.try select option{color:#14161A}
+.try-loc{min-height:48px;border-radius:14px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font:inherit;font-weight:800;font-size:15px;cursor:pointer;padding:0 16px;width:100%}
+.try-loc:hover{background:rgba(233,196,106,.12)}
+.try-msg{font-size:14px;color:rgba(255,255,255,.75);min-height:21px}
+.times{list-style:none;margin:0;padding:0}
+.times li{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;border-bottom:1px solid var(--border);font-size:19px;font-weight:700}
+.times li:last-child{border-bottom:0}
+.times li b{font-variant-numeric:tabular-nums;font-weight:800}
+.times li.done{color:var(--muted)}
+.times li.next{color:var(--accent);font-weight:800}
+.times li.next span::after{content:"Next";font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:var(--tint);color:var(--accent);border-radius:99px;padding:3px 10px;margin-left:12px;vertical-align:middle}
+.try-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.try-head h3{font-size:20px}
+.seg{display:inline-flex;background:var(--fill);border-radius:99px;padding:3px}
+.seg button{border:0;background:transparent;font:inherit;font-weight:800;font-size:14px;color:var(--muted);border-radius:99px;min-height:44px;padding:0 16px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--night);color:#fff}
+.try-cta{margin-top:20px;background:var(--tint);border-radius:var(--radius);padding:24px 28px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.try-cta p{max-width:560px;font-size:17px}
+.try-cta p b{font-weight:800}
+.try-cta .btn{background:var(--night);color:#fff}
+.try-cta .btn.ghost{background:transparent;color:var(--night);border:1.5px solid var(--night)}
+.try-cta .acts{display:flex;flex-wrap:wrap;gap:12px}
+.try-fine{font-size:14px;color:var(--muted);margin-top:14px}
+
+/* dua finder */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.finder{margin-top:96px}
+.f-search input{width:100%;max-width:640px;min-height:56px;border-radius:999px;border:1.5px solid var(--border);background:var(--surface);font:inherit;font-size:17px;color:var(--ink);padding:0 24px}
+.f-search input:focus{border-color:var(--accent);outline:3px solid var(--tint)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chip{min-height:44px;border-radius:999px;border:1.5px solid var(--border);background:var(--surface);font:inherit;font-weight:700;font-size:15px;color:var(--ink);padding:0 18px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+.chip small{font-size:12px;font-weight:700;opacity:.7;margin-left:6px}
+.themes-row .chip{min-height:44px;font-size:14px;padding:0 14px}
+.f-sum{margin-top:28px;font-size:15px;color:var(--muted)}
+.f-list{margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:24px;overflow:hidden}
+.f-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px;border-top:1px solid var(--border)}
+.f-row:first-child{border-top:0}
+.f-row b{display:block;font-size:17px;font-weight:800;line-height:1.35}
+.f-row span{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.pill{flex:none;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:4px 12px;background:var(--tint);color:var(--accent)}
+.pill.free{background:#E3F3E8;color:#1F6B3A}
+.f-label{display:flex;justify-content:space-between;margin-top:26px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.f-cta{margin-top:20px;background:var(--night);color:#fff;border-radius:var(--radius);padding:28px 32px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
+.f-cta h3{font-size:22px}
+.f-cta p{color:rgba(255,255,255,.82);font-size:16px;margin-top:8px;max-width:560px}
+.f-cta .acts{display:flex;flex-wrap:wrap;gap:12px}
+.f-empty{margin-top:28px;color:var(--muted);font-size:16px}
+
 /* phone frame */
 .phone{width:min(300px,100%);border-radius:38px;border:2px solid #14161A;background:#14161A;box-shadow:0 30px 60px -20px rgba(20,22,26,.45);overflow:hidden}
 .phone img{width:100%;height:auto;border-radius:36px}
+.phone.fit{border:6px solid #0F1530;border-radius:38px;background:#F4F5F7}
+.phone.fit img{display:block;width:100%;height:auto;border-radius:0}
 
 section{padding:96px 0}
 .hero+section{padding-top:150px}
@@ -125,12 +203,14 @@ details p{color:var(--muted);padding:0 0 22px;font-size:16px}
 footer{padding:48px 0 56px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
 footer nav{display:flex;gap:22px;flex-wrap:wrap}
-footer a{text-decoration:none;font-weight:700}
+footer a{text-decoration:none;font-weight:700;display:inline-block;padding:10px 0}
 footer a:hover{color:var(--ink)}
 
 @media (max-width:860px){
   .nav ul{display:none}
-  .hero-grid,.row,.band,.price{grid-template-columns:1fr}
+  .hero-grid,.row,.band,.price,.try{grid-template-columns:1fr}
+  .try-card{padding:24px}
+  .try-cta{padding:22px}
   .hero-grid{gap:44px;padding-top:12px}
   .hero::before{width:100%;opacity:.5}
   .hero-phone{margin-bottom:-70px}
@@ -138,6 +218,9 @@ footer a:hover{color:var(--ink)}
   .row.flip .phone{order:0}
   .band{padding:36px 24px;border-radius:28px;gap:36px}
   .grid3{grid-template-columns:1fr}
+  .shots{flex-direction:column;align-items:center;gap:28px}
+  .shots .phone{width:min(340px,100%)}
+  .shots .phone:nth-child(2){margin-top:0}
   section{padding:72px 0}
   .hero+section{padding-top:120px}
   .contact{padding:40px 24px;border-radius:28px}
@@ -150,8 +233,9 @@ footer a:hover{color:var(--ink)}
 <header class="hero">
   <div class="wrap">
     <div class="nav">
-      <a class="brand" href="#top" id="top"><img src="favicon-mark.svg" alt="">Noor</a>
+      <a class="brand" href="#top" id="top" aria-label="Noor"><svg class="mark" width="42" height="42" viewBox="0 0 120 120" aria-hidden="true"><rect x="26" y="26" width="68" height="68" rx="7" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round"/><rect x="26" y="26" width="68" height="68" rx="7" fill="none" stroke="#AEB8F5" stroke-width="6" stroke-linejoin="round" transform="rotate(45 60 60)"/><circle cx="60" cy="60" r="21" fill="#1E2A55" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="3"/><circle cx="60" cy="60" r="11" fill="#E9C46A"/></svg><span class="en">Noor</span><span class="sep"></span><span class="ar" lang="ar" dir="rtl">نور</span></a>
       <ul>
+        <li><a href="#try">Try it</a></li>
         <li><a href="#features">Features</a></li>
         <li><a href="#dua">Dua</a></li>
         <li><a href="#privacy">Privacy</a></li>
@@ -163,22 +247,72 @@ footer a:hover{color:var(--ink)}
       <div>
         <p class="overline" style="color:var(--gold)">Prayer times · Alerts · Qibla · Dua</p>
         <h1>Prayer times you can <em>trust</em>.</h1>
-        <p class="lead">Accurate times, a notification that arrives when it should, and 138 dua in Arabic and English. It works offline. No ads, no account, no tracking.</p>
+        <p class="lead">Accurate times, a notification that arrives when it should, and 137 dua in Arabic and English. It works offline. No ads, no account, no tracking.</p>
         <div class="cta">
-          <a class="btn" href="#features">See what is inside</a>
-          <a class="btn ghost" href="#privacy">How we protect your privacy</a>
+          <a class="btn" href="#try">Check your prayer times</a>
+          <a class="btn ghost" href="#features">See what is inside</a>
         </div>
-        <p class="note">Coming soon to Android and iPhone.</p>
+        <p class="note">Coming soon to Android and iPhone. Try the same prayer-time engine right here, free.</p>
         <div class="trust"><span>Works offline</span><span>No ads</span><span>No account</span><span>Free to use</span></div>
       </div>
       <div class="hero-phone">
-        <div class="phone"><img src="img/prayers.png" width="1120" height="2458" alt="The Prayers screen of Noor. A night-blue card shows Maghrib is next at 6:01 PM with a countdown, above a tasbih counter and a Dua shortcut."></div>
+        <div class="phone fit"><img src="img/prayers-fit.png" width="1120" height="2458" alt="The Prayers screen of Noor. A night-blue card shows Maghrib is next at 6:01 PM with a countdown, above a tasbih counter and a Dua shortcut."></div>
       </div>
     </div>
   </div>
 </header>
 
-<section id="features">
+<section id="try">
+  <div class="wrap">
+    <div class="head">
+      <p class="overline">Try it now</p>
+      <h2>Your prayer times, right now.</h2>
+      <p class="lead">Pick your city or use your location. Noor works out today's times in your browser, the same way the app does on your phone.</p>
+    </div>
+    <div class="try">
+      <div class="try-card try-next">
+        <div>
+          <p class="overline" id="tryWhere">Choose a city</p>
+          <p class="name" id="tryName">Next prayer</p>
+          <p class="at" id="tryAt">&nbsp;</p>
+          <p class="count" id="tryCount" role="timer" aria-live="off">--:--:--</p>
+        </div>
+        <div class="try-ctrl">
+          <div class="full">
+            <label for="tryCity">City</label>
+            <select id="tryCity"></select>
+          </div>
+          <div class="full">
+            <label for="tryMethod">Calculation method</label>
+            <select id="tryMethod"></select>
+          </div>
+          <div class="full"><button class="try-loc" id="tryLoc" type="button">Use my location</button></div>
+          <p class="try-msg full" id="tryMsg" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="try-card">
+        <div class="try-head">
+          <h3 id="tryDate">Today</h3>
+          <div class="seg" role="group" aria-label="Asr rule">
+            <button type="button" id="asrStd" aria-pressed="true">Standard Asr</button>
+            <button type="button" id="asrHan" aria-pressed="false">Hanafi Asr</button>
+          </div>
+        </div>
+        <ul class="times" id="tryTimes"></ul>
+      </div>
+    </div>
+    <div class="try-cta">
+      <p><b>Want these as an alert that arrives on time, even offline?</b> The Noor app adds notifications, Qibla, the Hijri calendar and 137 dua. Coming soon to Android and iPhone.</p>
+      <div class="acts">
+        <a class="btn" href="mailto:roxendigitalinc@gmail.com?subject=Tell%20me%20when%20Noor%20is%20out&body=Please%20let%20me%20know%20when%20Noor%20is%20in%20the%20app%20store.%20My%20phone%20is%20(Android%20or%20iPhone)%3A%20">Tell me when it is out</a>
+        <button class="btn ghost" id="tryShare" type="button">Share with a friend</button>
+      </div>
+    </div>
+    <p class="try-fine">This runs in your browser. Your location, if you share it, is never sent anywhere.</p>
+  </div>
+</section>
+
+<section id="features" style="padding-top:0">
   <div class="wrap">
     <div class="head">
       <p class="overline">Everything for the day</p>
@@ -187,7 +321,7 @@ footer a:hover{color:var(--ink)}
     </div>
 
     <div class="row">
-      <div class="phone"><img src="img/prayers-timeline.png" width="1040" height="1800" alt="The day as a timeline: Fajr, sunrise, Dhuhr and Asr are done, Now is marked, and Maghrib is highlighted as next."></div>
+      <div class="phone fit"><img src="img/prayers-fit.png" width="1120" height="2458" alt="The day as a timeline: Fajr, sunrise, Dhuhr and Asr are done, Now is marked, and Maghrib is highlighted as next."></div>
       <div>
         <p class="overline">Prayers</p>
         <h3>See your whole day at a glance</h3>
@@ -203,7 +337,7 @@ footer a:hover{color:var(--ink)}
     </div>
 
     <div class="row flip">
-      <div class="phone"><img src="img/qibla.png" width="1040" height="1802" alt="The Qibla compass with an arrow pointing to the Kaaba at 55 degrees, and a How to calibrate link."></div>
+      <div class="phone fit"><img src="img/qibla-fit.png" width="1040" height="2282" alt="The Qibla compass with an arrow pointing to the Kaaba at 55 degrees, and a How to calibrate link."></div>
       <div>
         <p class="overline">Qibla</p>
         <h3>Find the direction. Know it is right.</h3>
@@ -218,7 +352,7 @@ footer a:hover{color:var(--ink)}
     </div>
 
     <div class="row">
-      <div class="phone"><img src="img/calendar.png" width="1040" height="2078" alt="The Hijri and Gregorian calendar with important dates marked in gold."></div>
+      <div class="phone fit"><img src="img/calendar-fit.png" width="1040" height="2282" alt="The Hijri and Gregorian calendar with important dates marked in gold."></div>
       <div>
         <p class="overline">Calendar</p>
         <h3>Hijri and Gregorian, side by side</h3>
@@ -232,7 +366,7 @@ footer a:hover{color:var(--ink)}
     </div>
 
     <div class="row flip">
-      <div class="phone"><img src="img/ramadan.png" width="1040" height="2160" alt="The Ramadan screen. A countdown to iftar over a mosque photo, the dua for breaking the fast in Arabic with its meaning, and a grid of fasting days."></div>
+      <div class="phone fit"><img src="img/ramadan-fit.png" width="1040" height="2282" alt="The Ramadan screen. A countdown to iftar over a mosque photo, the dua for breaking the fast in Arabic with its meaning, and a grid of fasting days."></div>
       <div>
         <p class="overline">Ramadan · Pro</p>
         <h3>Ramadan, kept simple</h3>
@@ -255,21 +389,36 @@ footer a:hover{color:var(--ink)}
         <h2>A dua for the moment you are in</h2>
         <p>Read each dua in Arabic with the English translation and an easy transliteration. Every dua comes from the Quran or an authentic hadith, and says which one.</p>
         <div class="stats">
-          <div><b>138</b><span>dua</span></div>
+          <div><b>137</b><span>dua</span></div>
           <div><b>9</b><span>themes</span></div>
           <div><b>0</b><span>signal needed</span></div>
         </div>
         <div class="themes" aria-label="Themes"><span>General</span><span>Forgiveness</span><span>Guidance</span><span>Family</span><span>Health and provision</span><span>Travel</span><span>Protection</span><span>Prayer</span><span>Daily life</span></div>
         <ul class="ticks">
-          <li>Pin one dua to the top of your Dua tab</li>
+          <li>Save your favorite dua and swipe through them at the top of your Dua tab</li>
           <li>Search for how you feel, like worried, in debt or someone is ill</li>
           <li>Share a dua as text with family and friends (Pro)</li>
         </ul>
       </div>
       <div class="shots">
-        <div class="phone"><img src="img/dua-home.png" width="1040" height="3348" alt="The Dua tab. A pinned dua shows in Arabic at the top, with a search box, common searches and the dua themes below."></div>
-        <div class="phone"><img src="img/dua-reading.png" width="1040" height="1688" alt="A dua on the reading screen with Arabic, translation and transliteration."></div>
+        <div class="phone fit"><img src="img/dua-home.jpg" width="800" height="1581" alt="The Dua tab. A favorite dua shows in Arabic at the top, with a search box and the dua themes below."></div>
+        <div class="phone fit"><img src="img/dua-reading.jpg" width="800" height="1581" alt="A dua on the reading screen with the Arabic, a transliteration and the English translation."></div>
       </div>
+    </div>
+
+    <div class="finder" id="finder">
+      <div class="head">
+        <p class="overline">Dua finder</p>
+        <h2>Find a dua for how you feel.</h2>
+        <p class="lead">Search 137 dua by the moment you are in. See which ones are free in the app and which sit in Pro.</p>
+      </div>
+      <div class="f-search">
+        <label class="sr" for="fq">Search dua</label>
+        <input id="fq" type="search" placeholder="Try: worried, debt, travel, sleep" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="chips" id="fChips" role="group" aria-label="Common searches"></div>
+      <div class="chips themes-row" id="fThemes" role="group" aria-label="Browse by theme"></div>
+      <div id="fOut" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -283,10 +432,10 @@ footer a:hover{color:var(--ink)}
     </div>
     <div class="grid3">
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3>Calculated on your phone</h3><p>Prayer times, Qibla and the Hijri date are worked out on your device from your location, the date and your chosen method. They work offline.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>No ads. No account. No analytics.</h3><p>No sign-up and no tracking. Noor asks for your location only while you use the app, and never in the background. Your coordinates never leave your phone.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>No ads. No account. No analytics.</h3><p>No sign-up and no tracking. Noor asks for your location only while you use the app, and never in the background. Noor never receives your coordinates.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>One network request</h3><p>When you type a city name, only that text is sent to a map service (OpenStreetMap Nominatim) to find its coordinates. Nothing else is sent.</p></div>
     </div>
-    <p class="fine" style="margin-top:28px">Your history, tasbih counts and settings stay on your phone. You can export a copy any time from Settings.</p>
+    <p class="fine" style="margin-top:28px">Your history, tasbih counts and settings stay on your phone.</p>
   </div>
 </section>
 
@@ -307,13 +456,15 @@ footer a:hover{color:var(--ink)}
           <li>Qibla compass and Hijri calendar</li>
           <li>Tasbih counter and a home screen widget</li>
           <li>The General dua theme</li>
+          <li>Save up to 5 favorite dua</li>
         </ul>
       </div>
       <div class="plan pro">
         <h3>Pro</h3>
         <p class="amt">$3.99<small>one time</small></p>
         <ul class="ticks">
-          <li>All 9 dua themes, 138 dua in total</li>
+          <li>All 9 dua themes, 137 dua in total</li>
+          <li>Unlimited favorite dua (free keeps 5)</li>
           <li>Share any dua as text with family and friends</li>
           <li>Ramadan mode with suhoor and iftar countdowns and a fasting tracker</li>
           <li>Helps one person keep building Noor, ad-free</li>
@@ -332,10 +483,10 @@ footer a:hover{color:var(--ink)}
     </div>
     <details><summary>The times differ from my mosque. What do I do?</summary><p>Open Settings and check the calculation method and the Asr rule. You can also add or take away minutes for each prayer, so Noor matches your mosque's timetable.</p></details>
     <details><summary>Does Noor work without internet?</summary><p>Yes. Prayer times, Qibla, the calendar and every dua work offline. Only searching for a new city needs a connection.</p></details>
-    <details><summary>Why does Noor need my location?</summary><p>To work out prayer times and the Qibla for where you are. It uses your location only while the app is open and it never leaves your phone. You can also pick a city by hand.</p></details>
+    <details><summary>Why does Noor need my location?</summary><p>To work out prayer times and the Qibla for where you are. It uses your location only while the app is open, and never sends it to Noor. To show your city name, your phone's own location service (Google on Android, Apple on iPhone) looks up your coordinates. You can also pick a city by hand and skip that.</p></details>
     <details><summary>Will my prayer alert arrive on time?</summary><p>Noor schedules alerts on your phone and re-arms them after a restart, an update or a change of time zone. A health screen shows your permission, exact-alarm and battery status, and a test button sends you an alert right now.</p></details>
     <details><summary>Where do the dua come from?</summary><p>From the Quran and from authentic hadith. Each dua shows its source, such as the surah and verse or the hadith collection.</p></details>
-    <details><summary>Do I have to pay to use Noor?</summary><p>No. Prayer times, alerts, Qibla and the calendar are free, and so is the General dua theme. Pro is a single payment that adds more dua themes and Ramadan mode.</p></details>
+    <details><summary>Do I have to pay to use Noor?</summary><p>No. Prayer times, alerts, Qibla and the calendar are free, and so is the General dua theme. Pro is a single payment that adds more dua themes, unlimited favorites, sharing dua as text and Ramadan mode.</p></details>
   </div>
 </section>
 
@@ -351,10 +502,215 @@ footer a:hover{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <p>© 2026 Noor. Made with care.</p>
-    <nav aria-label="Footer"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="mailto:roxendigitalinc@gmail.com?subject=Noor%20support">Support</a></nav>
+    <p style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="fbrand" aria-label="Noor"><svg class="mark" width="36" height="36" viewBox="0 0 120 120" aria-hidden="true"><rect x="26" y="26" width="68" height="68" rx="7" fill="none" stroke="#1E2A55" stroke-width="6" stroke-linejoin="round"/><rect x="26" y="26" width="68" height="68" rx="7" fill="none" stroke="#3949AB" stroke-width="6" stroke-linejoin="round" transform="rotate(45 60 60)"/><circle cx="60" cy="60" r="21" fill="#F4F5F7" stroke="#1E2A55" stroke-opacity="0.25" stroke-width="3"/><circle cx="60" cy="60" r="11" fill="#D4A23A"/></svg><span class="en">Noor</span><span class="sep"></span><span class="ar" lang="ar" dir="rtl">نور</span></span><span>© 2026. Made with care.</span></p>
+    <nav aria-label="Footer"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="https://roxendigital.github.io/noor-privacy/">Privacy policy</a><a href="mailto:roxendigitalinc@gmail.com?subject=Noor%20support">Support</a></nav>
   </div>
 </footer>
 
+<script src="dua-index.js"></script>
+<script>
+(function(){
+  var D=window.DUA_INDEX;if(!D)return;
+  var FREE='general',PRICE='$3.99';
+  var plain=function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')};
+  var $=function(id){return document.getElementById(id)};
+  var themeName={};D.themes.forEach(function(t){themeName[t.slug]=t.name});
+  var proCount=D.dua.filter(function(d){return d.th!==FREE}).length,proThemes=D.themes.length-1;
+  // Same four searches as the app. A term matches the start of a word; a term ending in $ must be a whole word.
+  var COMMON=[
+    ['Feeling worried',['worr','afraid','scare','frighten','distress','fear','anxi']],
+    ['Financial crisis',['debt','poverty','income','wealth','provision','provide','hunger','money']],
+    ['Someone is ill',['ill$','illness','sick','heal','health','disease','pain','cure','wound']],
+    ['Asking forgiveness',['forgiv','pardon','repent','mistake']]
+  ];
+  var state={q:'',topic:null,theme:null};
+  var q=$('fq'),chips=$('fChips'),themes=$('fThemes'),out=$('fOut');
+
+  function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+  function chip(label,sub,onclick){var b=mk('button','chip',label);b.type='button';b.setAttribute('aria-pressed','false');if(sub){b.appendChild(mk('small','',sub))}b.addEventListener('click',onclick);return b}
+
+  COMMON.forEach(function(c,i){chips.appendChild(chip(c[0],'',function(){state.topic=i;state.theme=null;state.q='';q.value='';draw()}))});
+  D.themes.forEach(function(t){
+    var n=D.dua.filter(function(d){return d.th===t.slug}).length;
+    themes.appendChild(chip(t.name,String(n),function(){state.theme=t.slug;state.topic=null;state.q='';q.value='';draw()}));
+  });
+  q.addEventListener('input',function(){state.q=q.value;state.topic=null;state.theme=null;draw()});
+
+  function match(){
+    if(state.theme)return D.dua.filter(function(d){return d.th===state.theme});
+    if(state.topic!==null){
+      var terms=COMMON[state.topic][1].map(function(t){return t.slice(-1)==='$'?t.slice(0,-1)+'\\b':t});
+      var re=new RegExp('\\b('+terms.join('|')+')');
+      return D.dua.filter(function(d){return re.test(plain(d.t))});
+    }
+    var s=plain(state.q.trim());
+    return s?D.dua.filter(function(d){return plain(d.t).indexOf(s)>-1}):null;
+  }
+  function row(d,pro){
+    var r=mk('div','f-row'),box=mk('div'),b=mk('b','',d.t);
+    box.appendChild(b);box.appendChild(mk('span','',[themeName[d.th],d.k,d.o].filter(Boolean).join(' · ')));
+    r.appendChild(box);
+    var p=mk('span','pill'+(pro?'':' free'),pro?'Pro':'Free');r.appendChild(p);return r;
+  }
+  function list(items,pro){var l=mk('div','f-list');items.forEach(function(d){l.appendChild(row(d,pro))});return l}
+  var MAIL='mailto:roxendigitalinc@gmail.com?subject=';
+
+  function draw(){
+    [].forEach.call(chips.children,function(b,i){b.setAttribute('aria-pressed',state.topic===i)});
+    [].forEach.call(themes.children,function(b,i){b.setAttribute('aria-pressed',state.theme===D.themes[i].slug)});
+    out.innerHTML='';
+    var res=match();
+    if(res===null){out.appendChild(mk('p','f-empty','Type a word or tap a search. For example: sleep, travel, parents or debt.'));return}
+    if(!res.length){out.appendChild(mk('p','f-empty','No dua found. Try a shorter word.'));return}
+    var free=res.filter(function(d){return d.th===FREE}),pro=res.filter(function(d){return d.th!==FREE});
+    out.appendChild(mk('p','f-sum',res.length+' dua found'+(pro.length?' · '+(free.length?free.length+' free in the app, ':'')+pro.length+' in Pro themes':'')));
+    if(free.length){
+      if(pro.length)out.appendChild(mk('p','f-label','Free in the app'));
+      out.appendChild(list(free,false));
+    }
+    if(pro.length){
+      var lab=mk('p','f-label');lab.appendChild(mk('span','','In Pro themes'));lab.appendChild(mk('span','','Titles only'));out.appendChild(lab);
+      out.appendChild(list(pro,true));
+      var cta=mk('div','f-cta'),txt=mk('div');
+      txt.appendChild(mk('h3','',pro.length===1?'1 of these dua is in a Pro theme':pro.length+' of these dua are in Pro themes'));
+      txt.appendChild(mk('p','','Pro unlocks the full text of all '+proThemes+' themes, '+proCount+' dua in Arabic with English and an easy transliteration. One payment of '+PRICE+'. No subscription, no ads.'));
+      cta.appendChild(txt);
+      var acts=mk('div','acts'),a1=mk('a','btn','Tell me when Pro is out');a1.href=MAIL+encodeURIComponent('Tell me when Noor Pro is out');
+      var a2=mk('a','btn ghost','What Pro includes');a2.href='#pricing';a2.style.color='#fff';
+      acts.appendChild(a1);acts.appendChild(a2);cta.appendChild(acts);out.appendChild(cta);
+    }else{
+      var c2=mk('div','f-cta'),t2=mk('div');
+      t2.appendChild(mk('h3','','These are free in the app'));
+      t2.appendChild(mk('p','','Read them in Arabic with the English and an easy transliteration, offline, with no account.'));
+      c2.appendChild(t2);var a=mk('a','btn','Tell me when it is out');a.href=MAIL+encodeURIComponent('Tell me when Noor is out');c2.appendChild(a);out.appendChild(c2);
+    }
+  }
+  draw();
+})();
+</script>
+<script src="vendor/adhan.umd.min.js"></script>
+<script>
+(function(){
+  var M={NorthAmerica:['ISNA'],MuslimWorldLeague:['Muslim World League'],UmmAlQura:['Umm al-Qura'],Egyptian:['Egyptian General Authority'],Karachi:['Karachi (Univ. of Islamic Sciences)'],Turkey:['Diyanet (Turkey)'],Kuwait:['Kuwait'],Qatar:['Qatar'],Dubai:['Gulf Region (Dubai)'],Singapore:['MUIS (Singapore)'],Tehran:['Tehran (Geophysics)'],MoonsightingCommittee:['Moonsighting Committee']};
+  // name, lat, lng, IANA time zone, usual method
+  var C=[
+    ['Makkah',21.4225,39.8262,'Asia/Riyadh','UmmAlQura'],['Madinah',24.4672,39.6111,'Asia/Riyadh','UmmAlQura'],['Riyadh',24.7136,46.6753,'Asia/Riyadh','UmmAlQura'],
+    ['Dubai',25.2048,55.2708,'Asia/Dubai','Dubai'],['Doha',25.2854,51.531,'Asia/Qatar','Qatar'],['Kuwait City',29.3759,47.9774,'Asia/Kuwait','Kuwait'],
+    ['Cairo',30.0444,31.2357,'Africa/Cairo','Egyptian'],['Istanbul',41.0082,28.9784,'Europe/Istanbul','Turkey'],['Tehran',35.6892,51.389,'Asia/Tehran','Tehran'],
+    ['Karachi',24.8607,67.0011,'Asia/Karachi','Karachi'],['Lahore',31.5204,74.3587,'Asia/Karachi','Karachi'],['Delhi',28.6139,77.209,'Asia/Kolkata','Karachi'],
+    ['Hyderabad',17.385,78.4867,'Asia/Kolkata','Karachi'],['Dhaka',23.8103,90.4125,'Asia/Dhaka','Karachi'],['Kuala Lumpur',3.139,101.6869,'Asia/Kuala_Lumpur','Singapore'],
+    ['Jakarta',-6.2088,106.8456,'Asia/Jakarta','Singapore'],['Singapore',1.3521,103.8198,'Asia/Singapore','Singapore'],
+    ['London',51.5072,-0.1276,'Europe/London','MuslimWorldLeague'],['Birmingham',52.4862,-1.8904,'Europe/London','MuslimWorldLeague'],['Paris',48.8566,2.3522,'Europe/Paris','MuslimWorldLeague'],
+    ['Berlin',52.52,13.405,'Europe/Berlin','MuslimWorldLeague'],['Amsterdam',52.3676,4.9041,'Europe/Amsterdam','MuslimWorldLeague'],
+    ['Casablanca',33.5731,-7.5898,'Africa/Casablanca','MuslimWorldLeague'],['Lagos',6.5244,3.3792,'Africa/Lagos','MuslimWorldLeague'],['Nairobi',-1.2921,36.8219,'Africa/Nairobi','MuslimWorldLeague'],
+    ['Johannesburg',-26.2041,28.0473,'Africa/Johannesburg','MuslimWorldLeague'],['Sydney',-33.8688,151.2093,'Australia/Sydney','MuslimWorldLeague'],
+    ['New York',40.7128,-74.006,'America/New_York','NorthAmerica'],['Chicago',41.8781,-87.6298,'America/Chicago','NorthAmerica'],['Houston',29.7604,-95.3698,'America/Chicago','NorthAmerica'],
+    ['Los Angeles',34.0522,-118.2437,'America/Los_Angeles','NorthAmerica'],['Toronto',43.6532,-79.3832,'America/Toronto','NorthAmerica'],['Vancouver',49.2827,-123.1207,'America/Vancouver','NorthAmerica'],
+    ['Mexico City',19.4326,-99.1332,'America/Mexico_City','NorthAmerica'],['Sao Paulo',-23.5505,-46.6333,'America/Sao_Paulo','MuslimWorldLeague']
+  ];
+  var $=function(id){return document.getElementById(id)};
+  var cityEl=$('tryCity'),methEl=$('tryMethod'),state={city:null,method:'MuslimWorldLeague',asr:'standard',tz:null,coords:null,label:'',times:null};
+
+  C.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c[0];cityEl.appendChild(o)});
+  Object.keys(M).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=M[k][0];methEl.appendChild(o)});
+
+  function store(k,v){try{localStorage.setItem('noor-try-'+k,v)}catch(e){}}
+  function load(k){try{return localStorage.getItem('noor-try-'+k)}catch(e){return null}}
+
+  function parts(date,tz){
+    var p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(date).forEach(function(x){p[x.type]=+x.value});
+    return p;
+  }
+  function params(){
+    var co=new adhan.Coordinates(state.coords[0],state.coords[1]);
+    var p=adhan.CalculationMethod[state.method]();
+    p.madhab=state.asr==='hanafi'?adhan.Madhab.Hanafi:adhan.Madhab.Shafi;
+    p.highLatitudeRule=adhan.HighLatitudeRule.recommended(co);
+    return {co:co,p:p};
+  }
+  function dayTimes(dayOffset){
+    var d=parts(new Date(Date.now()+dayOffset*864e5),state.tz);
+    var q=params();
+    return new adhan.PrayerTimes(q.co,new Date(d.year,d.month-1,d.day),q.p);
+  }
+  var fmt=function(date){return new Intl.DateTimeFormat('en-US',{timeZone:state.tz,hour:'numeric',minute:'2-digit'}).format(date)};
+  var KEYS=[['fajr','Fajr'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha']];
+
+  function render(){
+    if(!state.coords)return;
+    var t=dayTimes(0),now=Date.now(),next=null;
+    for(var i=0;i<KEYS.length;i++){if(t[KEYS[i][0]].getTime()>now){next={k:KEYS[i][0],n:KEYS[i][1],at:t[KEYS[i][0]]};break}}
+    if(!next){var n=dayTimes(1);next={k:'fajr',n:'Fajr',at:n.fajr,tomorrow:true}}
+    state.times=t;state.next=next;
+    $('tryWhere').textContent=state.label;
+    $('tryName').textContent=next.n;
+    $('tryAt').textContent=fmt(next.at)+(next.tomorrow?' tomorrow':'');
+    $('tryDate').textContent=new Intl.DateTimeFormat('en-US',{timeZone:state.tz,weekday:'long',month:'long',day:'numeric'}).format(new Date());
+    var ul=$('tryTimes');ul.innerHTML='';
+    KEYS.forEach(function(k){
+      var li=document.createElement('li'),at=t[k[0]];
+      li.className=!next.tomorrow&&next.k===k[0]?'next':(at.getTime()<=now?'done':'');
+      var s=document.createElement('span');s.textContent=k[1];var b=document.createElement('b');b.textContent=fmt(at);
+      li.appendChild(s);li.appendChild(b);ul.appendChild(li);
+    });
+    tick();
+  }
+  function tick(){
+    if(!state.next)return;
+    var ms=state.next.at.getTime()-Date.now();
+    if(ms<=0){render();return}
+    var s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60,z=function(x){return x<10?'0'+x:''+x};
+    $('tryCount').textContent=z(h)+':'+z(m)+':'+z(r);
+  }
+
+  function pickCity(i,keepMethod){
+    var c=C[i];cityEl.value=i;
+    state.coords=[c[1],c[2]];state.tz=c[3];state.label=c[0];
+    if(!keepMethod){state.method=c[4];methEl.value=c[4]}
+    store('city',i);render();
+  }
+  function nearest(lat,lng){
+    var best=0,bd=1e9;
+    C.forEach(function(c,i){var dx=(c[2]-lng)*Math.cos(lat*Math.PI/180),dy=c[1]-lat,d=dx*dx+dy*dy;if(d<bd){bd=d;best=i}});
+    return best;
+  }
+
+  cityEl.addEventListener('change',function(){pickCity(+cityEl.value)});
+  methEl.addEventListener('change',function(){state.method=methEl.value;store('method',state.method);render()});
+  [['asrStd','standard'],['asrHan','hanafi']].forEach(function(a){
+    $(a[0]).addEventListener('click',function(){
+      state.asr=a[1];store('asr',a[1]);
+      $('asrStd').setAttribute('aria-pressed',a[1]==='standard');$('asrHan').setAttribute('aria-pressed',a[1]==='hanafi');render();
+    });
+  });
+  $('tryLoc').addEventListener('click',function(){
+    var msg=$('tryMsg');
+    if(!navigator.geolocation){msg.textContent='Your browser cannot share a location. Pick a city instead.';return}
+    msg.textContent='Finding you...';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat=pos.coords.latitude,lng=pos.coords.longitude,near=C[nearest(lat,lng)];
+      state.coords=[lat,lng];state.tz=Intl.DateTimeFormat().resolvedOptions().timeZone;state.label='Your location';
+      state.method=near[4];methEl.value=near[4];
+      msg.textContent='Done. Your location stayed in your browser.';render();
+    },function(){msg.textContent='We could not get your location. Pick a city instead.'},{timeout:10000,maximumAge:600000});
+  });
+  $('tryShare').addEventListener('click',function(){
+    var data={title:'Noor: prayer times you can trust',text:'Accurate prayer times, no ads, no account. Try it here:',url:location.href.split('#')[0]+'#try'};
+    if(navigator.share){navigator.share(data).catch(function(){})}
+    else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){$('tryShare').textContent='Link copied'})}
+  });
+
+  var sc=load('city'),sm=load('method'),sa=load('asr');
+  var start=sc!==null&&C[+sc]?+sc:0;
+  if(sc===null){ // first visit: guess the closest listed city from the browser time zone
+    var tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+    for(var i=0;i<C.length;i++){if(C[i][3]===tz){start=i;break}}
+  }
+  if(sa==='hanafi'){state.asr='hanafi';$('asrStd').setAttribute('aria-pressed','false');$('asrHan').setAttribute('aria-pressed','true')}
+  pickCity(start);
+  if(sm&&M[sm]){state.method=sm;methEl.value=sm;render()}
+  setInterval(tick,1000);
+})();
+</script>
 </body>
 </html>
