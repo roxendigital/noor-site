@@ -587,7 +587,7 @@ footer a:hover{color:var(--ink)}
       txt.appendChild(mk('h3','',pro.length===1?'1 of these dua is in a Pro theme':pro.length+' of these dua are in Pro themes'));
       txt.appendChild(mk('p','','Pro unlocks the full text of all '+proThemes+' themes, '+proCount+' dua in Arabic with English and an easy transliteration. One payment of '+PRICE+'. No subscription, no ads.'));
       cta.appendChild(txt);
-      var acts=mk('div','acts'),a1=mk('a','btn','Tell me when Pro is out');a1.href=MAIL+encodeURIComponent('Tell me when Noor Pro is out');
+      var acts=mk('div','acts'),a1=mk('a','gp-badge'),im1=mk('img');im1.src='img/google-play-badge.png';im1.alt='Get it on Google Play';im1.width=646;im1.height=250;a1.appendChild(im1);a1.href='https://play.google.com/store/apps/details?id=com.roxendigital.noor';
       var a2=mk('a','btn ghost','What Pro includes');a2.href='#pricing';a2.style.color='#fff';
       acts.appendChild(a1);acts.appendChild(a2);cta.appendChild(acts);out.appendChild(cta);
     }else{
