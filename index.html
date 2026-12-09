@@ -234,6 +234,9 @@ footer a:hover{color:var(--ink)}
   .contact{padding:40px 24px;border-radius:28px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  .gp-badge { display: inline-flex; line-height: 0; border-radius: 12px; }
+  .gp-badge img { display: block; height: 84px; width: auto; margin: -10px; }
+  .gp-badge:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -257,7 +260,7 @@ footer a:hover{color:var(--ink)}
         <h1>Prayer times you can <em>trust</em>.</h1>
         <p class="lead">Accurate times, a notification that arrives when it should, and 137 dua in Arabic and English. It works offline. No ads, no account, no tracking.</p>
         <div class="cta">
-          <a class="btn" href="https://play.google.com/store/apps/details?id=com.roxendigital.noor">Get it on Google Play</a>
+          <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.roxendigital.noor"><img src="img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>
           <a class="btn ghost" href="#try">Check your prayer times</a>
           <a class="btn ghost" href="#features">See what is inside</a>
         </div>
@@ -313,7 +316,7 @@ footer a:hover{color:var(--ink)}
     <div class="try-cta">
       <p><b>Want these as an alert that arrives on time, even offline?</b> The Noor app adds notifications, Qibla, the Hijri calendar and 137 dua. Now on Google Play, with iPhone coming soon.</p>
       <div class="acts">
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.roxendigital.noor">Get it on Google Play</a>
+        <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.roxendigital.noor"><img src="img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>
         <button class="btn ghost" id="tryShare" type="button">Share with a friend</button>
       </div>
     </div>
@@ -591,7 +594,7 @@ footer a:hover{color:var(--ink)}
       var c2=mk('div','f-cta'),t2=mk('div');
       t2.appendChild(mk('h3','','These are free in the app'));
       t2.appendChild(mk('p','','Read them in Arabic with the English and an easy transliteration, offline, with no account.'));
-      c2.appendChild(t2);var a=mk('a','btn','Get it on Google Play');a.href='https://play.google.com/store/apps/details?id=com.roxendigital.noor';c2.appendChild(a);out.appendChild(c2);
+      c2.appendChild(t2);var a=mk('a','gp-badge'),im=mk('img');im.src='img/google-play-badge.png';im.alt='Get it on Google Play';im.width=646;im.height=250;a.appendChild(im);a.href='https://play.google.com/store/apps/details?id=com.roxendigital.noor';c2.appendChild(a);out.appendChild(c2);
     }
   }
   draw();
